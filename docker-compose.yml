@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  # Service principal : application Spring Boot
+  app:
+    build: .  # Construit l'image Docker à partir du Dockerfile présent dans le projet
+    container_name: app  # Nom du conteneur pour une identification facile
+    ports:
+      - "8081:8081"  # Mappe le port 8081 du conteneur vers le port 8081 de la machine hôte
+
+  # Service Prometheus : collecte et stockage des métriques
+  prometheus:
+    image: prom/prometheus  # Image officielle Prometheus
+    container_name: prometheus_srv
+    volumes:
+      - ./prometheus:/etc/prometheus
+      # Monte le dossier local contenant le fichier prometheus.yml
+      # Permet de configurer les targets
+    ports:
+      - "9091:9090"  # Accès à Prometheus via http://localhost:9091
+
+  # Service Grafana : visualisation des métriques
+  grafana:
+    image: grafana/grafana  # Image officielle Grafana
+    container_name: grafana_ui
+    ports:
+      - "3001:3000"  # Accès à Grafana via http://localhost:3001
+
